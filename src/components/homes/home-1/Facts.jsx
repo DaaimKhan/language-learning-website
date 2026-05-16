@@ -24,15 +24,16 @@ export default function Facts() {
                   className="font-cardo fw-7 wow fadeInUp"
                   data-wow-delay="0s"
                 >
-                  Learn From Experts Who Make Language Easy
+                  Learn from Top Institutes
                 </h2>
                 <p className="h6 fw-4 wow fadeInUp" data-wow-delay="0.1s">
                   {" "}
-                  Languagewala connects you with experienced institutes and tutors who not only focus on building vocabulary but teach you how to connect with language in real conversations.
+                  We bring courses from different institutes together so you do not have to search everywhere.
                   <ul className="fs-15 wow fadeInUp" data-wow-delay="0.1s">
-                    <li>•	 Understanding cultural context</li>
-                    <li>•	 Correct pronunciation</li>
-                    <li>•	 Real life usage and conversations</li>
+                    <li>●	Courses from verified institutes</li>
+                    <li>●	Clear course details and structure</li>
+                    <li>●	Focus on real communication skills</li>
+                    <li>●	Certificates from institutes</li>
                   </ul>
                 </p>
                 <div className="counter style-2 text-white">

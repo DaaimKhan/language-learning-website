@@ -1,126 +1,98 @@
 import React from "react";
 
+const features = [
+  {
+    title: "Reach More Students",
+    desc: "Get discovered by students looking for language courses based on budget, location, and learning style.",
+  },
+  {
+    title: "Increase Your Income",
+    desc: "More visibility means more student inquiries, better enrollments, and higher earning potential.",
+  },
+  {
+    title: "Showcase Your Expertise",
+    desc: "Highlight your teaching experience, course details, student reviews, and learning methods.",
+  },
+  {
+    title: "Flexible Teaching Modes",
+    desc: "List online classes, offline classes, or hybrid learning options.",
+  },
+  {
+    title: "Build Trust with Reviews",
+    desc: "Positive student feedback helps you attract more learners.",
+  },
+  {
+    title: "Simple Course Listing",
+    desc: "Register your course easily and present all key details clearly.",
+  },
+];
+
 export default function Process() {
   return (
-    <section className="tf-spacing-1 section-top-course pt-0 page-become-teacher">
-      <div className="tf-container">
-        <div className="row">
-          <div className="col-12">
+    <section className="section-why tf-spacing-3 pt-0 page-about">
+      <div
+        className="tf-container"
+        style={{
+          backgroundColor: "#3E4095",
+          color: "white",
+
+          padding: "30px 30px",
+          borderRadius: "20px",
+        }}
+      >
+        <div className="row justify-content-center">
+          <div className="col-xl-10 col-lg-11 col-12">
             <div className="heading-section text-center">
-              <h2 className="fw-7 font-cardo wow fadeInUp">How To Begin</h2>
-              <div className="sub fs-15 wow fadeInUp">
-                Online video courses with new additions published every month.
-              </div>
-            </div>
-            <div className="widget-tabs style-small type-center">
-              <ul className="widget-menu-tab overflow-x-auto wow fadeInUp">
-                <li className="item-title active">Plan your curriculum</li>
-                <li className="item-title">Record your video</li>
-                <li className="item-title">Launch your course</li>
-              </ul>
-              <div className="widget-content-tab">
-                <div className="widget-content-inner active">
-                  <div className="row items-center">
-                    <div className="col-lg-6">
-                      <div className="content wow fadeInUp">
-                        <p className="paragraph-1">
-                          As it so contrasted oh estimating instrument. Size
-                          like body someone had. Are conduct viewing boy minutes
-                          warrant the expense? Tolerably behavior may admit
-                          daughters offending her ask own. Praise effect wishes
-                          change way and any wanted. Lively use looked latter
-                          regard had.
-                        </p>
-                        <span>How we help you</span>
-                        <p className="paragraph-2">
-                          We offer plenty of resources on how to create your
-                          first course. And, our instructor dashboard and
-                          curriculum pages help keep you organized.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="image wow fadeInRight">
-                        <img
-                          className="lazyload"
-                          data-src="/images/page-title/page-title-home6.png"
-                          alt=""
-                          src="/images/page-title/page-title-home6.png"
-                          width={1422}
-                          height={1244}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="widget-content-inner">
-                  <div className="row items-center">
-                    <div className="col-lg-6">
-                      <div className="content">
-                        <p className="paragraph-1">
-                          As it so contrasted oh estimating instrument. Size
-                          like body someone had. Are conduct viewing boy minutes
-                          warrant the expense? Tolerably behavior may admit
-                          daughters offending her ask own. Praise effect wishes
-                          change way and any wanted. Lively use looked latter
-                          regard had.
-                        </p>
-                        <span>How we help you</span>
-                        <p className="paragraph-2">
-                          We offer plenty of resources on how to create your
-                          first course. And, our instructor dashboard and
-                          curriculum pages help keep you organized.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="image">
-                        <img
-                          className="lazyload"
-                          data-src="/images/section/get-started-4.png"
-                          alt=""
-                          src="/images/section/get-started-4.png"
-                          width={1300}
-                          height={1129}
-                        />
-                      </div>
+              <h2
+                className="fw-7 font-cardo wow fadeInUp"
+                style={{
+                  color: "white",
+                  marginBottom: "55px",
+                  lineHeight: "1.3",
+                }}
+              >
+                Why Join Languagewala as a Teacher?
+              </h2>
+
+              <div className="row g-4">
+                {features.map((item, index) => (
+                  <div className="col-md-6" key={index}>
+                    <div
+                      style={{
+                        height: "100%",
+                        padding: "30px 25px",
+                        border: "1px solid rgba(255,255,255,0.15)",
+                        borderRadius: "18px",
+                        background: "rgba(255,255,255,0.05)",
+                        backdropFilter: "blur(4px)",
+                        transition: "0.3s ease",
+                      }}
+                    >
+                      <h3
+                        className="fw-7 font-cardo"
+                        style={{
+                          color: "white",
+                          marginBottom: "18px",
+                          fontSize: "32px",
+                          lineHeight: "1.3",
+                        }}
+                      >
+                        {item.title}
+                      </h3>
+
+                      <p
+                        className="mb-0"
+                        style={{
+                          color: "white",
+                          lineHeight: "1.9",
+                          fontSize: "16px",
+                        }}
+                      >
+                        {item.desc}
+                      </p>
                     </div>
                   </div>
-                </div>
-                <div className="widget-content-inner">
-                  <div className="row items-center">
-                    <div className="col-lg-6">
-                      <div className="content">
-                        <p className="paragraph-1">
-                          As it so contrasted oh estimating instrument. Size
-                          like body someone had. Are conduct viewing boy minutes
-                          warrant the expense? Tolerably behavior may admit
-                          daughters offending her ask own. Praise effect wishes
-                          change way and any wanted. Lively use looked latter
-                          regard had.
-                        </p>
-                        <span>How we help you</span>
-                        <p className="paragraph-2">
-                          We offer plenty of resources on how to create your
-                          first course. And, our instructor dashboard and
-                          curriculum pages help keep you organized.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="image">
-                        <img
-                          className="lazyload"
-                          data-src="/images/section/get-started-5.png"
-                          alt=""
-                          src="/images/section/get-started-5.png"
-                          width={1148}
-                          height={1149}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

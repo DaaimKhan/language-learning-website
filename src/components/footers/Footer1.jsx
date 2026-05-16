@@ -267,7 +267,7 @@ export default function Footer1({ parentClass = "footer" }) {
                   style={isMobile ? { textAlign: "center" } : {}}
                 >
                   <p>
-                    © 2025 Languagewala. All Rights Reserved | Managed by{" "}
+                    © 2026 Languagewala. All Rights Reserved | Managed by{" "}
                     <a
                       href="https://marketingraisers.com/"
                       target="_blank"

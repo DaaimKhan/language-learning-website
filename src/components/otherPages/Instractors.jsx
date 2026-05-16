@@ -267,7 +267,7 @@ export default function Instractors() {
                         </li>
                       </ul>
                       <h6 className="entry-title">
-                        <Link to={`/institute/${encodeURIComponent(item.institute_name)}`}>
+                        <Link to={`/institute/${item.id}`}>
                           {item.institute_name}
                         </Link>
                       </h6>

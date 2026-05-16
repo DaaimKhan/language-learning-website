@@ -7,7 +7,7 @@ export default function MyCourses() {
   const [total, setTotal] = useState(0);
   const limit = 6;
 
-  const institute = localStorage.getItem("instructor_name");
+  const user_id = localStorage.getItem("user_id");
 
 
   useEffect(() => {
@@ -17,10 +17,10 @@ export default function MyCourses() {
 
   const fetchCourses = () => {
 
-    if (!institute) return;
+    if (!user_id) return;
 
     fetch(
-      `https://admin.languagewala.in/backend-php/get_instructor_courses.php?institute=${institute}&page=${page}`
+      `https://admin.languagewala.in/backend-php/get_instructor_courses.php?user_id=${user_id}&page=${page}`
     )
       .then(res => res.json())
       .then(data => {

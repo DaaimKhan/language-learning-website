@@ -42,16 +42,20 @@ export default function Hero() {
                   <i className="icon-flash" />
                 </div>
                 <div className="sub-tag-title">
-                  <p>The Leader in Online Learning</p>
+                  {/* <p>The Leader in Online Learning</p> */}
+                  <p>Choose Better. Learn Smarter.</p>
                 </div>
               </div>
 
-              <h1 className="fw-7 font-cardo">
+              {/* <h1 className="fw-7 font-cardo">
                 Get <span className="tf-secondary-color">2500+</span> Language Courses <br /> 
                   By Trusted Experts.
+              </h1> */}
+              <h1 className="fw-7 font-cardo">
+                Find the Best Language Courses in One Place
               </h1>
 
-              <h6>Learning a new language doesn't have to feel overwhelming. Languagewala simplifies the journey by helping you to find best expert - led language courses and tutors that match your learning style, preferences and goals.</h6>
+              <h6>At Languagewala, we list trusted institutes and their courses so you can learn with confidence and get maximum value for your money.</h6>
 
               <div className="bottom-btns">
               <button
@@ -68,7 +72,7 @@ export default function Hero() {
 
 
                 <a href="/courses" className="tf-btn style-third">
-                  Explore courses <i className="icon-arrow-top-right" />
+                  Explore Courses <i className="icon-arrow-top-right" />
                 </a>
               </div>
             </div>

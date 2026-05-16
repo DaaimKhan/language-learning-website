@@ -138,6 +138,41 @@ export default function Login() {
                     <i className="icon-arrow-top-right" />
                   </button>
 
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      textAlign: "center",
+                      margin: "20px 0",
+                    }}
+                  >
+                    <div
+                      style={{
+                        flex: 1,
+                        borderBottom: "1px solid #ddd",
+                      }}
+                    ></div>
+
+                    <span
+                      style={{
+                        padding: "0 10px",
+                        color: "#888",
+                        fontSize: "14px",
+                        fontWeight: "500",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Don't have an account?
+                    </span>
+
+                    <div
+                      style={{
+                        flex: 1,
+                        borderBottom: "1px solid #ddd",
+                      }}
+                    ></div>
+                  </div>
+
                   <button
                     type="button"
                     className="tf-btn w-100"

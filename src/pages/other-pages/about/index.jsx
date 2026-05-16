@@ -1,3 +1,5 @@
+// langaugewala/src/pages/other-pages/about/index.jsx
+
 import Brands from "@/components/common/Brands";
 import Footer1 from "@/components/footers/Footer1";
 import Header1 from "@/components/headers/Header1";
@@ -12,20 +14,24 @@ import { Link } from "react-router-dom";
 import React from "react";
 
 import MetaComponent from "@/components/common/MetaComponent";
+
 const metadata = {
-  title: "About Us | LanguageWala – Learn Languages & Skills Online",
-  description: "Learn about LanguageWala, a global online learning platform helping learners build real communication skills for career growth through expert-led courses.",
+  title: "About Us | Languagewala – Find the Right Language Course",
+  description:
+    "Learn about Languagewala, a trusted platform that helps learners compare language courses, tutors, fees, locations, and learning modes in one place.",
 };
+
 export default function AboutPage() {
   return (
     <>
       <MetaComponent meta={metadata} />
       <div id="wrapper">
         <div className="tf-top-bar flex items-center justify-center">
-          <p>Intro price. Get UpSkill for Big Sale -95% off.</p>
+          <p>Find the Right Course at the Right Price</p>
         </div>
 
         <Header1 />
+
         <div className="page-title basic">
           <div className="tf-container full">
             <div className="row">
@@ -37,18 +43,16 @@ export default function AboutPage() {
                         <i className="icon-home" />
                       </Link>
                     </li>
-                    {/* <li>
-                      <i className="icon-arrow-right" />
-                    </li>
-                    <li>Pages</li> */}
+
                     <li>
                       <i className="icon-arrow-right" />
                     </li>
                     <li>About Us</li>
                   </ul>
+
                   <h2 className="font-cardo fw-7">About Us</h2>
                   <h6>
-                    Become an instructor and change lives — including your own
+                    Helping learners choose the right course with confidence
                   </h6>
                 </div>
               </div>
@@ -67,6 +71,7 @@ export default function AboutPage() {
           <Brands />
           <Banner />
         </div>
+
         <Footer1 />
       </div>
     </>

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 export default function PageTitle1() {
 
@@ -7,55 +6,102 @@ export default function PageTitle1() {
   const [approved, setApproved] = useState(false);
   const [profileImg, setProfileImg] = useState("");
 
-  // 🔹 Stats state
   const [stats, setStats] = useState({
     students: 0,
     total_courses: 0,
   });
 
-  // Username
-  useEffect(() => {
-    const storedName = localStorage.getItem("instructor_name");
-    if (storedName) {
-      setUsername(storedName);
-    }
-  }, []);
-
-  // Approval
-  useEffect(() => {
-    const approvalState = localStorage.getItem("isApproved");
-    setApproved(approvalState === "1" || approvalState === "true");
-  }, []);
-
-  // 🔹 Dashboard API Call (SIMPLE WAY)
+  // 🔥 SINGLE SOURCE (PROFILE + APPROVAL + IMAGE)
   useEffect(() => {
 
-    const institute = localStorage.getItem("instructor_name");
+    const fetchProfile = async () => {
+      try {
+        const uname = localStorage.getItem("username");
+        if (!uname) return;
 
-    if (!institute) return;
+        const res = await fetch(
+          `https://languagewala.in/get_profile.php?username=${uname}`
+        );
 
-    fetch(
-      `https://admin.languagewala.in/backend-php/get_instructor_dashboard.php?institute=${institute}`
-    )
-      .then(res => res.json())
-      .then(data => {
+        const result = await res.json();
 
-        console.log("Dashboard API:", data); // debug
+        console.log("API FULL RESPONSE:", result);
 
-        if (!data.error) {
-          setStats(data);
+        if (result.status === "success") {
+
+          const data = result.data;
+
+          console.log("DATA:", result.data);
+
+          // ✅ Username
+          setUsername(data.username || "Institute");
+          localStorage.setItem("username", data.username);
+
+          // ✅ Profile Image (with cache bust)
           if (data.profile_image) {
-            setProfileImg(
-              "https://languagewala.in/uploads/" + data.profile_image
-            );
+            const imgUrl =
+              "https://languagewala.in/uploads/" +
+              data.profile_image +
+              "?t=" +
+              Date.now();
+
+            setProfileImg(imgUrl);
+            localStorage.setItem("profile_image", data.profile_image);
           }
+
+          // ✅ Approval
+          const isActive = data.is_approved == 1;
+          console.log("is_approved:", result.data?.is_approved);
+          setApproved(isActive);
+          localStorage.setItem("isApproved", isActive);
         }
 
-      })
-      .catch(err => console.log("API Error:", err));
+      } catch (err) {
+        console.log("Profile Fetch Error:", err);
+      }
+    };
+
+    fetchProfile();
 
   }, []);
 
+  // 🔥 STATS API
+  useEffect(() => {
+
+    const fetchStats = async () => {
+      try {
+        const user_id = localStorage.getItem("user_id");
+        if (!user_id) return;
+
+        const res = await fetch(
+          `https://admin.languagewala.in/backend-php/get_instructor_courses.php?user_id=${user_id}&page=1`
+        );
+
+        const data = await res.json();
+
+        if (!data.error) {
+
+          const totalCourses = data.total || 0;
+
+          const totalStudents = (data.courses || []).reduce(
+            (sum, course) => sum + Number(course.total_students || 0),
+            0
+          );
+
+          setStats({
+            students: totalStudents,
+            total_courses: totalCourses,
+          });
+        }
+
+      } catch (err) {
+        console.log("Stats API Error:", err);
+      }
+    };
+
+    fetchStats();
+
+  }, []);
 
   return (
     <div className="page-title style-9">
@@ -68,7 +114,7 @@ export default function PageTitle1() {
               <div className="author-item">
                 <div className="author-item-img">
                   <img
-                    alt=""
+                    alt="profile"
                     src={
                       profileImg
                         ? profileImg
@@ -96,29 +142,15 @@ export default function PageTitle1() {
                       <i className="icon-star-1" />
                       <i className="icon-star-1" />
                       <i className="icon-star-1" />
-                      <svg
-                        width={12}
-                        height={11}
-                        viewBox="0 0 12 11"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M3.54831 7.10382L3.58894 6.85477L3.41273 6.67416L1.16841 4.37373L4.24914 3.90314L4.51288 3.86286L4.62625 3.62134L5.99989 0.694982L7.37398 3.62182L7.48735 3.86332L7.75108 3.9036L10.8318 4.37419L8.58749 6.67462L8.41128 6.85523L8.4519 7.10428L8.98079 10.3465L6.24201 8.8325L6.00014 8.69879L5.75826 8.83247L3.01941 10.3461L3.54831 7.10382ZM11.0444 4.15626L11.0442 4.15651L11.0444 4.15626Z"
-                          stroke="#131836"
-                        />
-                      </svg>
                       <div className="total">315,475 rating</div>
                     </div>
                   </li>
 
-                  {/* Students */}
                   <li>
                     <i className="flaticon-user" />
                     {stats.students} Enrolled Students
                   </li>
 
-                  {/* Courses */}
                   <li>
                     <i className="flaticon-play-1" />
                     {stats.total_courses} Courses
@@ -130,14 +162,23 @@ export default function PageTitle1() {
             </div>
           </div>
 
-
           <div className="col-lg-4">
             <div className="right-content">
 
               {approved ? (
                 <a
                   className="tf-btn style-secondary"
-                  href="https://admin.languagewala.in/admin-panel/sign-in.html"
+                  // href="https://admin.languagewala.in/admin-panel/index.html"
+                  onClick={() => {
+                    const userId = localStorage.getItem("user_id");
+
+                    if (!userId) {
+                      alert("User not logged in");
+                      return;
+                    }
+
+                    window.location.href = `https://admin.languagewala.in/backend-php/auto_login.php?user_id=${userId}`;
+                  }}
                 >
                   Create a New Course <i className="icon-arrow-top-right" />
                 </a>

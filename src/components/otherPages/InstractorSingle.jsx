@@ -1,9 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Reviews from "../course-single/Reviews";
 import Replay from "../course-single/Replay";
 import InstituteCourses from "./InstituteCourses";
 
 export default function InstractorSingle({courses = []}) {
+
+  useEffect(() => {
+    console.log("PROFILE DATA:", courses);
+  }, [courses]);
+  
   return (
     <div className="tf-container">
       <div className="row">

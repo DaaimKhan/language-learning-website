@@ -4,70 +4,70 @@ export const testimonials = [
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 2,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 3,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 4,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 5,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 6,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 7,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 8,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 9,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
   {
     id: 10,
     name: "Nicole Wells",
     role: "Founder",
     rating: 5,
-    text: "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+    text: "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
   },
 ];
 
@@ -150,7 +150,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
   {
@@ -158,7 +158,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
   {
@@ -166,7 +166,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
   {
@@ -174,7 +174,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
   {
@@ -182,7 +182,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
   {
@@ -190,7 +190,7 @@ export const testimonials2 = [
     name: "Nicole Wells",
     role: "Founder",
     testimonial:
-      "Customization is very easy with this theme. Clean and quality design and full support for any kind of request! Great theme!",
+      "Languagewala made it easy to compare language courses and choose the right institute. The reviews and course details saved me time and helped me decide with confidence.",
     rating: 5,
   },
 ];

@@ -1249,7 +1249,7 @@ instructors-item
   li {
     @include d-flex();
     align-items: center;
-    gap: 15px;
+    gap: 5px;
     font-size: 15px;
     font-weight: 400;
 
@@ -1266,7 +1266,7 @@ instructors-item
   }
 
   li:not(:last-child) {
-    margin-right: 50px;
+    margin-right: 10px;
   }
 }
 

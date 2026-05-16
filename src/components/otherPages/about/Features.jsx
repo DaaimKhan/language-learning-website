@@ -3,12 +3,62 @@ import React from "react";
 export default function Features() {
   return (
     <section className="section-why tf-spacing-3 pt-0 page-about">
+      <div className="tf-container" style={{
+        backgroundColor: "#3E4095",
+        color: "white",
+        marginBottom: "60px",
+        padding: "60px 20px",
+      }}>
+        <div className="row">
+          <div className="col-12">
+            <div className="heading-section text-center mb-70">
+
+              <h2 className="fw-7 font-cardo wow fadeInUp mb-30" style={{ color: "white" }}>
+                Why We Started
+              </h2>
+
+              <div
+                className="sub fs-15 wow fadeInUp"
+                style={{
+                  maxWidth: "950px",
+                  margin: "0 auto",
+                  lineHeight: "2.1",
+                }}
+              >
+                <p className="mb-12">
+                  Many learners struggle to choose the right course.
+                </p>
+
+                <p className="mb-12">
+                  We created Languagewala to remove confusion and help people make
+                  better decisions.
+                </p>
+
+                <p className="mb-12">
+                  Our goal is simple.
+                </p>
+
+                <p className="mb-12">
+                  Make language learning easy, clear, and accessible for everyone.
+                </p>
+
+                <p className="mb-0">
+                  We also aim to make foreign language education more transparent,
+                  trustworthy, and student-focused.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
       <div className="tf-container">
         <div className="row">
           <div className="col-12">
             <div className="heading-section text-center">
               <h2 className="fw-7 font-cardo wow fadeInUp">
-                Why StudyWith Us?
+                Why Study With Us?
               </h2>
               <div className="sub fs-15 wow fadeInUp">
                 Languagewala makes easy to find right language course with simple and stress-free – while helping institutes connect with leaners who are truly interested.

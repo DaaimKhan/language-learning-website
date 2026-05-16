@@ -305,7 +305,7 @@ window.open = function (url) {
             <Route path="blog" element={<BlogGridPage />} />
             <Route path="blog-list-v1" element={<BlogListPage1 />} />
             <Route path="blog-list-v2" element={<BlogListPage2 />} />
-            <Route path="blog-single/:id" element={<BlogSinglePage />} />
+            <Route path="blog/:slug" element={<BlogSinglePage />} />
             <Route path="shop-list" element={<ShopListPage />} />
             <Route path="shop-single/:id" element={<ShopSinglePage />} />
             <Route path="shop-cart" element={<ShopCartPage />} />

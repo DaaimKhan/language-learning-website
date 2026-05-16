@@ -4,7 +4,7 @@ import Header1 from "@/components/headers/Header1";
 import React from "react";
 import { Link } from "react-router-dom";
 import Faqs1 from "@/components/otherPages/faq/Faq1";
-import Faqs2 from "@/components/otherPages/faq/Faq2";
+// import Faqs2 from "@/components/otherPages/faq/Faq2";
 import MetaComponent from "@/components/common/MetaComponent";
 const metadata = {
   title: "Faq || UpSkill - Education Online Courses LMS Reactjs Template",
@@ -16,7 +16,7 @@ export default function FaqPage() {
       <MetaComponent meta={metadata} />
       <div id="wrapper">
         <div className="tf-top-bar flex items-center justify-center">
-          <p>Intro price. Get UpSkill for Big Sale -95% off.</p>
+          <p>Find the Right Course at the Right Price</p>
         </div>
 
         <Header1 />
@@ -55,10 +55,10 @@ export default function FaqPage() {
           </div>
         </div>
 
-        <div className="main-content ">
+        {/* <div className="main-content "> */}
           <Faqs1 />
-          <Faqs2 />
-        </div>
+          {/* <Faqs2 /> */}
+        {/* </div> */}
         <Footer1 parentClass="footer has-border-top" />
       </div>
     </>

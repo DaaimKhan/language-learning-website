@@ -1,23 +1,28 @@
 export const counters = [
   {
-    number: 458,
-    suffix: ",000+",
-    description: "Qualified Instructor",
+    number: 450,
+    suffix: "+",
+    description: "Courses",
     delay: "0.2s",
   },
   {
-    number: 2,
-    suffix: ".5 Billion+",
-    description: "Course enrolments",
+    number: 7,
+    suffix: ".5M",
+    description: "Learners",
     delay: "0.3s",
   },
   {
-    number: 78,
-    suffix: ",000+",
-    description: "Courses in 42 languages",
+    number: 25,
+    suffix: "+",
+    description: "Languages",
     delay: "0.4s",
   },
-  { number: 563, suffix: ".000+", description: "Online Videos", delay: "0.5s" },
+  { 
+    number: 350, 
+    suffix: "K+", 
+    description: "Enrollments", 
+    delay: "0.5s" 
+  }
 ];
 
 export const counters2 = [
@@ -120,27 +125,27 @@ export const counters4 = [
 export const counters5 = [
   {
     iconSrc: "icons/icon-1.svg",
-    number: 458,
-    description: "Qualified Instructor",
-    additionalText: ",000+",
+    number: 450,
+    description: "Courses",
+    additionalText: "+",
   },
   {
     iconSrc: "icons/icon-2.svg",
-    number: 2.5,
-    description: "Course enrolments",
-    additionalText: " Billion+",
+    number: 7.5,
+    description: "Learners",
+    additionalText: " M",
   },
   {
     iconSrc: "icons/icon-3.svg",
-    number: 78,
-    description: "Courses in 42 languages",
-    additionalText: ",000+",
+    number: 25,
+    description: "Languages",
+    additionalText: "+",
   },
   {
     iconSrc: "icons/icon-4.svg",
-    number: 563,
-    description: "Online Videos",
-    additionalText: ".000+",
+    number: 350,
+    description: "Enrollments",
+    additionalText: "K+",
   },
 ];
 

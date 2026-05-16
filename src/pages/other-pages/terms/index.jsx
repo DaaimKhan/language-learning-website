@@ -1,23 +1,26 @@
 import Footer1 from "@/components/footers/Footer1";
 import Header1 from "@/components/headers/Header1";
-import Instractors from "@/components/otherPages/Instractors";
 import React from "react";
 import { Link } from "react-router-dom";
 import MetaComponent from "@/components/common/MetaComponent";
+
 const metadata = {
-  title: "Terms || UpSkill - Education Online Courses LMS Reactjs Template",
-  description: "UpSkill - Education Online Courses LMS Reactjs Template",
+  title: "Terms || Languagewala",
+  description: "Terms and Conditions of Languagewala",
 };
+
 export default function TermsPage() {
   return (
     <>
       <MetaComponent meta={metadata} />
+
       <div id="wrapper">
         <div className="tf-top-bar flex items-center justify-center">
-          <p>Intro price. Get UpSkill for Big Sale -95% off.</p>
+          <p>Find the Right Course at the Right Price</p>
         </div>
 
         <Header1 />
+
         <div className="page-title page-title-terms">
           <div className="tf-container">
             <div className="row">
@@ -29,19 +32,20 @@ export default function TermsPage() {
                         <i className="icon-home" />
                       </Link>
                     </li>
+
                     <li>
                       <i className="icon-arrow-right" />
                     </li>
-                    <li>Pages</li>
-                    <li>
-                      <i className="icon-arrow-right" />
-                    </li>
-                    <li>Instructor</li>
+
+                    <li>Terms and Conditions</li>
                   </ul>
-                  <h2 className="font-cardo fw-7">Terms &amp; Conditions</h2>
+
+                  <h2 className="font-cardo fw-7">
+                    Terms &amp; Conditions
+                  </h2>
+
                   <h6>
-                    We’re on a mission to deliver engaging, curated courses at a
-                    reasonable price.
+                    Please read these terms carefully before using Languagewala.
                   </h6>
                 </div>
               </div>
@@ -50,108 +54,316 @@ export default function TermsPage() {
         </div>
 
         <div className="main-content pt-0">
-          <section className="section-page-terms">
+          <section className="section-page-terms py-5">
             <div className="tf-container">
-              <div className="row">
-                <div className="col-12">
+              <div className="row justify-content-center">
+                <div className="col-xl-9 col-lg-10 col-md-12">
                   <div className="content">
-                    <div className="basic-terms">
-                      <h2
-                        className="text-22 fw-5 font-outfit wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Basic Terms
-                      </h2>
-                      <p
-                        className="text-1 fs-15 wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Lorem ipsum dolor sit amet consectur adipisicing elit,
-                        sed do eiusmod tempor inc idid unt ut labore et dolore
-                        magna aliqua enim ad minim veniam, quis nostrud exerec
-                        tation ullamco laboris nis aliquip commodo consequat
-                        duis aute irure dolor in reprehenderit in voluptate
-                        velit esse cillum dolore eu fugiat nulla pariatur enim
-                        ipsam.
-                      </p>
-                      <p
-                        className="text-2 fs-15 wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Excepteur sint occaecat cupidatat non proident sunt in
-                        culpa qui officia deserunt mollit anim id est laborum.
-                        Sed ut perspiciatis unde omnis iste natus error sit
-                        voluptatem accusantium doloremque laudantium totam rem
-                        aperiam
+
+                    <style>{`
+  .terms-block{
+    margin-bottom:40px;
+  }
+
+  .terms-block h2{
+    font-size:28px;
+    line-height:1.3;
+    margin-bottom:18px;
+    color:#1d2671;
+  }
+
+  .terms-block p{
+    font-size:16px;
+    line-height:1.9;
+    color:#3E4095;
+    margin-bottom:12px;
+  }
+
+  /* FINAL BULLET FIX */
+  .terms-list{
+    margin:10px 0 12px 0;
+    padding-left:0;
+    list-style:none;
+  }
+
+  .terms-list li{
+    position:relative;
+    padding-left:26px;
+    font-size:16px;
+    line-height:1.9;
+    color:#3E4095;
+    margin-bottom:8px;
+  }
+
+  .terms-list li::before{
+    content:"•";
+    position:absolute;
+    left:0;
+    top:0;
+    color:#1d2671;
+    font-size:22px;
+    line-height:1.45;
+    font-weight:700;
+  }
+
+  @media(max-width:767px){
+    .terms-block{
+      margin-bottom:28px;
+    }
+
+    .terms-block h2{
+      font-size:24px;
+    }
+
+    .terms-block p,
+    .terms-list li{
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    .terms-list li{
+      padding-left:22px;
+    }
+
+    .terms-list li::before{
+      font-size:20px;
+    }
+  }
+`}</style>
+
+                    {/* Introduction */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">Introduction</h2>
+
+                      <p>Welcome to Languagewala.</p>
+
+                      <p>
+                        By using our platform, you agree to follow these terms.
+                        Please read them carefully before using our services.
                       </p>
                     </div>
-                    <div className="right-and-restriction">
-                      <h2
-                        className="text-22 fw-5 font-outfit wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Rights &amp; Restrictions
-                      </h2>
-                      <ul className="list-text">
-                        <li
-                          className="item-text fs-15 wow fadeInUp"
-                          data-wow-delay="0s"
-                        >
-                          There are no skill prerequisites for this course
-                          although it's helpful if you are familiar with
-                          operating your computer and usin.
+
+                    {/* About */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">About Languagewala</h2>
+
+                      <p>
+                        Languagewala is a platform that helps users find and
+                        compare language courses from different institutes and
+                        tutors.
+                      </p>
+
+                      <p>
+                        We do not conduct courses directly. We provide
+                        information to help users make better decisions.
+                      </p>
+                    </div>
+
+                    {/* Use of Platform */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">Use of the Platform</h2>
+
+                      <p>
+                        You agree to use Languagewala only for lawful purposes.
+                      </p>
+
+                      <p>You should not:</p>
+
+                      <ul className="terms-list">
+                        <li>Provide false or misleading information</li>
+                        <li>
+                          Use the platform for any harmful or illegal activity
                         </li>
-                        <li
-                          className="item-text fs-15 wow fadeInUp"
-                          data-wow-delay="0s"
-                        >
-                          You can take this course using a Mac, PC or LInux
-                          machine.
-                        </li>
-                        <li
-                          className="item-text fs-15 wow fadeInUp"
-                          data-wow-delay="0s"
-                        >
-                          It is recommended that you download the free Komodo
-                          text editor.
+                        <li>
+                          Try to copy, misuse, or damage the platform
                         </li>
                       </ul>
                     </div>
-                    <div className="acces-and-use">
-                      <h2
-                        className="text-22 fw-5 font-outfit wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Access and Use of the Services
-                      </h2>
-                      <p
-                        className="text-1 fs-15 wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        Lorem Ipsum is simply dummy text of the printing and
-                        typesetting industry. Lorem Ipsum has been the
-                        industry's standard dummy text ever since the 1500s,
-                        when an unknown printer took a galley of type and
-                        scrambled it to make a type specimen book. It has
-                        survived not only five centuries, but also the leap into
-                        electronic typesetting, remaining essentially unchanged.
+
+                    {/* Course Information */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">Course Information</h2>
+
+                      <p>
+                        We aim to provide accurate and updated information about
+                        courses, institutes, and tutors.
                       </p>
-                      <p
-                        className="text-2 fs-15 wow fadeInUp"
-                        data-wow-delay="0s"
-                      >
-                        It was popularised in the 1960s with the release of
-                        Letraset sheets containing Lorem Ipsum passages, and
-                        more recently with desktop publishing software like
-                        Aldus PageMaker including versions of Lorem Ipsum.
+
+                      <p>However:</p>
+
+                      <ul className="terms-list">
+                        <li>Course details may change over time</li>
+                        <li>
+                          We do not guarantee that all information is always
+                          complete or error-free
+                        </li>
+                      </ul>
+
+                      <p>
+                        Users should confirm details directly with the institute
+                        before enrolling.
                       </p>
                     </div>
+
+                    {/* Third Party */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">
+                        Third-Party Institutes and Tutors
+                      </h2>
+
+                      <p>
+                        Languagewala lists courses from third-party institutes
+                        and tutors.
+                      </p>
+
+                      <ul className="terms-list">
+                        <li>We do not control how institutes operate</li>
+                        <li>
+                          We are not responsible for the quality of teaching or
+                          services
+                        </li>
+                        <li>
+                          Any agreement is between you and the institute
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Payments */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">
+                        Payments and Enrollments
+                      </h2>
+
+                      <p>
+                        Languagewala does not handle payments unless clearly
+                        stated.
+                      </p>
+
+                      <ul className="terms-list">
+                        <li>
+                          Payments are made directly to the institute or tutor
+                        </li>
+                        <li>
+                          Refunds, cancellations, and policies depend on the
+                          institute
+                        </li>
+                      </ul>
+
+                      <p>
+                        Please check their terms before making any payment.
+                      </p>
+                    </div>
+
+                    {/* User Responsibility */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">User Responsibility</h2>
+
+                      <p>You are responsible for:</p>
+
+                      <ul className="terms-list">
+                        <li>
+                          Choosing the right course based on your needs
+                        </li>
+                        <li>
+                          Verifying course details before enrolling
+                        </li>
+                        <li>
+                          Communicating clearly with the institute
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Reviews */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">
+                        Reviews and Feedback
+                      </h2>
+
+                      <p>
+                        We may show student reviews to help users.
+                      </p>
+
+                      <ul className="terms-list">
+                        <li>
+                          Reviews should be honest and based on real experience
+                        </li>
+                        <li>
+                          We may remove misleading or inappropriate content
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* IP */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">
+                        Intellectual Property
+                      </h2>
+
+                      <p>
+                        All content on Languagewala, including text, design, and
+                        branding, belongs to us unless stated otherwise.
+                      </p>
+
+                      <p>
+                        You may not copy or use it without permission.
+                      </p>
+                    </div>
+
+                    {/* Liability */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">
+                        Limitation of Liability
+                      </h2>
+
+                      <p>
+                        Languagewala is not responsible for:
+                      </p>
+
+                      <ul className="terms-list">
+                        <li>
+                          Any loss, damage, or dissatisfaction from a course
+                        </li>
+                        <li>
+                          Issues between users and institutes
+                        </li>
+                      </ul>
+
+                      <p>
+                        We only provide a platform to connect both sides.
+                      </p>
+                    </div>
+
+                    {/* Changes */}
+                    <div className="terms-block">
+                      <h2 className="font-outfit fw-5">Changes to Terms</h2>
+
+                      <p>
+                        We may update these terms from time to time.
+                      </p>
+
+                      <p>
+                        Continued use of the platform means you accept the
+                        updated terms.
+                      </p>
+                    </div>
+
+                    {/* Contact */}
+                    <div className="terms-block" style={{ marginBottom: 0 }}>
+                      <h2 className="font-outfit fw-5">Contact Us</h2>
+
+                      <p>
+                        If you have any questions about these terms, you can
+                        contact us through our website.
+                      </p>
+                    </div>
+
                   </div>
                 </div>
               </div>
             </div>
           </section>
         </div>
+
         <Footer1 parentClass="footer has-border-top" />
       </div>
     </>

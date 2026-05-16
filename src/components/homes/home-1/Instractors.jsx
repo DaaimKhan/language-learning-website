@@ -48,13 +48,14 @@ export default function Instractors() {
         <div className="heading-section">
 
           <h2 className="fw-7 font-cardo">
-            Learn From The Best Institute
+            Trusted Institutes on Our Platform
           </h2>
 
           <div className="flex items-center justify-between flex-wrap gap-10">
 
             <div className="sub fs-15">
-              Industries top institutes provide you better assistance
+              We work with well-known and growing language institutes to give you better choices.<br></ br>
+              We highlight trusted institutes and tutors who deliver quality learning and real results.
             </div>
 
             <Link to="/institute-list" className="tf-btn-arrow">
@@ -107,7 +108,7 @@ export default function Instractors() {
                     {item.institute_name}
                   </h6> */}
                   <h6 className="entry-title">
-                    <Link to={`/institute/${encodeURIComponent(item.institute_name)}`}>
+                    <Link to={`/institute/${item.id}`}>
                       {item.institute_name}
                     </Link>
                   </h6>

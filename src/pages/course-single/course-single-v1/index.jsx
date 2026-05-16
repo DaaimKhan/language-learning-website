@@ -69,7 +69,7 @@ export default function CourseSinglePage1() {
           },
         });
 
-console.log("course_instructor_image :", data.course_instructor_image);
+
         setLoading(false);
       })
       .catch((err) => {

@@ -8,7 +8,10 @@ import MobileNav from "./MobileNav";
 export default function Header1() {
 
   
-  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  // const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true"
+  );
   const instructorName = localStorage.getItem("instructor_name");
 
   const location = useLocation();
@@ -31,6 +34,16 @@ export default function Header1() {
     { name: "Pricing", path: "/pricing" },
     { name: "Help Center", path: "/help-center" },
   ];
+
+  useEffect(() => {
+    const checkLogin = () => {
+      setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+    };
+
+    window.addEventListener("storage", checkLogin);
+
+    return () => window.removeEventListener("storage", checkLogin);
+  }, []);
 
   useEffect(() => {
 

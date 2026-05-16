@@ -171,3 +171,147 @@
     }
   }
 }
+
+/* ADD IN YOUR CSS FILE */
+
+.old-blog-style{
+  margin-top: 25px;
+}
+
+.old-blog-style p{
+  font-size:18px;
+  line-height:32px;
+  // color:#4a4a4a;
+  margin-bottom:18px;
+}
+
+.old-blog-style h1{
+  font-size:52px;
+  line-height:62px;
+  font-weight:700;
+  color:#3E4095;
+  margin-bottom:22px;
+}
+
+.old-blog-style h2{
+  font-size:34px;
+  line-height:44px;
+  font-weight:700;
+  color:#3E4095;
+  margin-top:35px;
+  margin-bottom:18px;
+  font-family: "Cardo", serif !important;
+}
+
+.old-blog-style h3{
+  font-size:26px;
+  line-height:36px;
+  font-weight:700;
+  color:#3E4095;
+  margin-top:28px;
+  margin-bottom:15px;
+  font-family: "Cardo", serif !important;
+}
+
+.old-blog-style h4,
+.old-blog-style h5,
+.old-blog-style h6{
+  font-size:18px;
+  line-height:28px;
+  font-weight:700;
+  color:#3E4095;
+  margin-top:18px;
+  margin-bottom:12px;
+  font-family: "Cardo", serif !important;
+}
+
+// .old-blog-style ul,
+// .old-blog-style ol{
+//   margin-bottom:18px;
+//   padding-left:30px;
+// }
+.old-blog-style ul{
+  list-style: disc !important;
+  list-style-position: outside !important;
+  padding-left:30px !important;
+  margin-bottom:18px !important;
+}
+
+.old-blog-style ol{
+  list-style: decimal !important;
+  list-style-position: outside !important;
+  padding-left:30px !important;
+  margin-bottom:18px !important;
+}
+
+.old-blog-style ul li{
+  display:list-item !important;
+  list-style:disc !important;
+}
+
+.old-blog-style ol li{
+  display:list-item !important;
+  list-style:decimal !important;
+}
+
+.old-blog-style li{
+  font-size:18px;
+  line-height:30px;
+  
+  margin-bottom:8px;
+  padding-left:4px;
+}
+
+.old-blog-style li{
+  font-size:18px;
+  line-height:30px;
+  
+  margin-bottom:8px;
+}
+
+.old-blog-style img{
+  max-width:100%;
+  border-radius:16px;
+  margin:25px 0;
+}
+
+.old-blog-style strong{
+  font-weight:700;
+  font-size:18px;
+}
+
+.old-blog-style a{
+  color:#2e2a72;
+}
+
+.old-blog-style p:empty{
+  display:none;
+}
+
+.old-blog-style table{
+  width:100%;
+  margin:20px 0;
+}
+
+.old-blog-style blockquote{
+  border-left:4px solid #2e2a72;
+  padding-left:18px;
+  margin:20px 0;
+}
+
+/* Mobile */
+@media (max-width:767px){
+
+  .old-blog-style li strong{
+    display:block;
+    margin-bottom:8px;
+    line-height:26px;
+  }
+
+  .old-blog-style ol li,
+  .old-blog-style ul li{
+    line-height:28px;
+    margin-bottom:16px;
+  }
+
+}

@@ -7,7 +7,7 @@ export default function Faqs1() {
       <div className="tf-container">
         <div className="row justify-center">
           <div className="col-xl-10 col-sm-12">
-            <div className="heading-section text-center">
+            {/* <div className="heading-section text-center">
               <h2
                 className="fw-7 font-cardo wow fadeInUp"
                 data-wow-delay="0.2s"
@@ -17,7 +17,7 @@ export default function Faqs1() {
               <div className="sub fs-15 wow fadeInUp" data-wow-delay="0.3s">
                 Here are the questions about this template.
               </div>
-            </div>
+            </div> */}
             <div
               className="tf-accordion-default tf-accordion w-800"
               id="accordionExample"

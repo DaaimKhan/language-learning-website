@@ -21,35 +21,56 @@ export default function InstituteCourses({ courses = [] }) {
   return (
     <div className="grid-list-items-3">
 
-      {courses.map((c) => (
+  {courses.map((c) => (
 
-        <div key={c.id} className="course-item">
+    <div key={c.id} className="course-item hover-img">
 
-          {/* Image */}
+      {/* Image */}
+      <div className="image">
+        <div
+          style={{
+            width: "100%",
+            aspectRatio: "1 / 1",   // 🔥 square box (responsive)
+            overflow: "hidden",
+            borderRadius: "8px"
+          }}
+        >
           <img
             src={`https://admin.languagewala.in/uploads/courses/${c.image}`}
             alt={c.title}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",   // 🔥 fit + crop
+              display: "block"
+            }}
           />
+        </div>
+      </div>
 
-          <br /><br />
+      {/* Content */}
+      <div className="content">
 
-          {/* Title */}
-          <h5>
-            <Link to={`/course/${slugify(c.title)}-${c.id}`}>
-              {c.title}
-            </Link>
-          </h5>
+        <h6 className="title">
+          <Link to={`/course/${slugify(c.title)}-${c.id}`}>
+            {c.title}
+          </Link>
+        </h6>
 
-          {/* Author */}
-          <p>By {c.institute_name}</p>
+        <p className="author">
+          By {c.institute_name}
+        </p>
 
-          {/* Price */}
-          <p>₹{c.price}</p>
-
+        <div className="price">
+          ₹{c.price}
         </div>
 
-      ))}
+      </div>
 
     </div>
+
+  ))}
+
+</div>
   );
 }

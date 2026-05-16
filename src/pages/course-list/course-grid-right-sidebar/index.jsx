@@ -16,7 +16,7 @@ export default function CourseGridRightSidebarPage() {
       <MetaComponent meta={metadata} />
       <div id="wrapper">
         <div className="tf-top-bar flex items-center justify-center">
-          <p>Intro price. Get UpSkill for Big Sale -95% off.</p>
+          <p>Find the Right Course at the Right Price</p>
         </div>
 
         <Header1 />

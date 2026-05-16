@@ -11,10 +11,10 @@ export default function Features() {
               style={{ marginTop: "60px" }}
             >
               <h2 className="fw-7 font-cardo wow fadeInUp" data-wow-delay="0s">
-                Why StudyWith Us?
+                Why Choose Languagewala?
               </h2>
               <div className="sub fs-15 wow fadeInUp" data-wow-delay="0.2s">
-                Become a valuable expert with UpSkill.
+                Find the right language course with confidence.
               </div>
             </div>
           </div>
@@ -79,11 +79,11 @@ export default function Features() {
               <div className="content">
                 <h4>
                   <a className="fw-5" href="#">
-                    Verified Institutes
+                    Compare Before You Choose
                   </a>
                 </h4>
                 <p>
-                  We list trusted and verified language institutes to help you<br /> choose the right place for learning.
+                  See multiple institutes, compare courses, and select the best option.
                   {/* What should be the structure of an effective <br /> websites
                   and designs. */}
                 </p>
@@ -157,11 +157,11 @@ export default function Features() {
               <div className="content">
                 <h4>
                   <a className="fw-5" href="#">
-                    Global Community
+                    Trusted Institutes Only
                   </a>
                 </h4>
                 <p>
-                  Connect with language institutes and learners <br /> across different cities and regions.
+                  We list institutes based on course quality, teacher experience, and student feedback.
                   {/* What should be the structure of an effective <br /> websites
                   and designs. */}
                 </p>
@@ -215,11 +215,11 @@ export default function Features() {
               <div className="content">
                 <h4>
                   <a className="fw-5" href="#">
-                    Quality Language Courses
+                    Better Value for You
                   </a>
                 </h4>
                 <p>
-                  Explore top-rated courses in foreign languages<br /> with flexible learning options.
+                  Get the right course at the right price with clear details.
                   {/* What should be the structure of an effective <br /> websites
                   and designs. */}
                 </p>

@@ -7,9 +7,15 @@ export default function Facts() {
     <section className="section-counter tf-spacing-3 style-2 pt-0 page-about">
       <div className="tf-container">
         <div className="col-12">
+          <div className="heading-section text-center">
+            <h2 className="font-cardo wow fadeInUp">
+              Our Numbers
+            </h2>
+          </div>
           <div className="row">
             <div className="col-12">
               <div className="counter">
+                
                 {counters5.map((counter, index) => (
                   <div className="number-counter" key={index}>
                     <img alt="" src={counter.iconSrc} width="60" height="61" />

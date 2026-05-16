@@ -3,11 +3,9 @@ import React, { useState, useEffect } from "react";
 export default function Setttings() {
 
   const [form, setForm] = useState({
-    fname: "",
-    lname: "",
+    institute_name: "",
     username: "",
     phone: "",
-    skill: "",
     bio: "",
     profile_image: ""
   });
@@ -30,11 +28,9 @@ export default function Setttings() {
 
     const data = new FormData();
 
-    data.append("fname", form.fname);
-    data.append("lname", form.lname);
+    data.append("institute_name", form.institute_name);
     data.append("username", form.username);
     data.append("phone", form.phone);
-    data.append("skill", form.skill);
     data.append("bio", form.bio);
 
     if (image) {
@@ -54,6 +50,9 @@ export default function Setttings() {
 
       if (result.status === "success") {
         alert("Profile Updated Successfully");
+        if (result.image) {
+          localStorage.setItem("profile_image", result.image);
+        }
       } else {
         alert("Error Saving Profile");
       }
@@ -65,28 +64,48 @@ export default function Setttings() {
 
   useEffect(() => {
 
-  const uname = localStorage.getItem("username");
-    if (!uname) return;
+    const fetchProfile = async () => {
 
-    fetch(`https://languagewala.in/get_profile.php?username=${uname}`)
-      .then(res => res.json())
-      .then(result => {
+      const uname = localStorage.getItem("username");
+
+      if (!uname) {
+        const altName = localStorage.getItem("instructor_name");
+        if (altName) {
+          setForm(prev => ({
+            ...prev,
+            username: altName
+          }));
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://languagewala.in/get_profile.php?username=${uname}`
+        );
+
+        const result = await res.json();
 
         if (result.status === "success") {
 
           setForm({
-            fname: result.data.first_name || "",
-            lname: result.data.last_name || "",
+            institute_name: result.data.first_name || "",
             username: result.data.username || "",
             phone: result.data.phone || "",
-            skill: result.data.skill || "",
             bio: result.data.bio || "",
             profile_image: result.data.profile_image || ""
           });
 
+          localStorage.setItem("username", result.data.username);
+          localStorage.setItem("profile_image", result.data.profile_image);
         }
 
-      });
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    fetchProfile();
 
   }, []);
 
@@ -114,7 +133,7 @@ export default function Setttings() {
                             image
                               ? URL.createObjectURL(image)
                               : form.profile_image
-                              ? `https://languagewala.in/uploads/${form.profile_image}`
+                              ? `https://languagewala.in/uploads/${form.profile_image}?t=${Date.now()}`
                               : "/images/avatar/review-1.png"
                           }
                           alt="Profile"
@@ -146,44 +165,19 @@ export default function Setttings() {
 
                   <div className="cols">
                     <fieldset className="tf-field">
-                      <input
-                        className="tf-input style-1"
-                        id="field1"
-                        type="text"
-                        placeholder=""
-                        name="fname"
-                        value={form.fname}
-                        onChange={handleChange}
-                        tabIndex={2}
-                        
-                        aria-required="true"
-                        required
-                      />
-                      <label className="tf-field-label fs-15" htmlFor="field1">
-                        First Name
-                      </label>
-                    </fieldset>
-                    <fieldset className="tf-field">
-                      <input
-                        className="tf-input style-1"
-                        id="field2"
-                        type="text"
-                        placeholder=""
-                        name="lname"
-                        value={form.lname}
-                        onChange={handleChange}
-                        tabIndex={2}
-                        
-                        aria-required="true"
-                        required
-                      />
-                      <label className="tf-field-label fs-15" htmlFor="field2">
-                        Last Name
-                      </label>
-                    </fieldset>
-                  </div>
-                  <div className="cols">
-                    <fieldset className="tf-field">
+  <input
+    className="tf-input style-1"
+    type="text"
+    name="institute_name"
+    value={form.institute_name}
+    onChange={handleChange}
+    required
+  />
+  <label className="tf-field-label fs-15">
+    Institute Name
+  </label>
+</fieldset>
+<fieldset className="tf-field">
                       <input
                         className="tf-input style-1"
                         id="field1"
@@ -194,9 +188,12 @@ export default function Setttings() {
                         tabIndex={2}
                       />
                       <label className="tf-field-label fs-15" htmlFor="field1">
-                        User Name
+                        Username
                       </label>
                     </fieldset>
+                  </div>
+                  <div className="cols">
+                    
                     <fieldset className="tf-field">
                       <input
                         className="tf-input style-1"
@@ -216,24 +213,7 @@ export default function Setttings() {
                       </label>
                     </fieldset>
                   </div>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="skill"
-                      value={form.skill}
-                      onChange={handleChange}
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Skill/Occupation
-                    </label>
-                  </fieldset>
+                  
                   <fieldset className="tf-field">
                     <textarea
                       className="tf-input style-1"
@@ -251,7 +231,7 @@ export default function Setttings() {
                       className="tf-field-label type-textarea fs-15"
                       htmlFor=""
                     >
-                      Message
+                      Description
                     </label>
                   </fieldset>
 
@@ -261,186 +241,7 @@ export default function Setttings() {
                 </form>
                 
               </div>
-              <div className="widget-content-inner">
-                <form
-                  onSubmit={(e) => e.preventDefault()}
-                  className="shop-checkout"
-                >
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="password"
-                      placeholder=""
-                      name="password"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Current Password
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="password"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      New Password
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="password"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Re-Type New Password
-                    </label>
-                  </fieldset>
-                </form>
-                {/* <a href="" type="submit" className="tf-btn">
-                  Update Password <i className="icon-arrow-top-right" />
-                </a> */}
-              </div>
-              <div className="widget-content-inner">
-                <form
-                  onSubmit={(e) => e.preventDefault()}
-                  className="shop-checkout"
-                >
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Facebook
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Twitter
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Linkedin
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Instagram
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Website
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Github
-                    </label>
-                  </fieldset>
-                  <fieldset className="tf-field">
-                    <input
-                      className="tf-input style-1"
-                      id="field4"
-                      type="text"
-                      placeholder=""
-                      name="text"
-                      tabIndex={2}
-                      
-                      aria-required="true"
-                      required
-                    />
-                    <label className="tf-field-label fs-15" htmlFor="field4">
-                      Twitter
-                    </label>
-                  </fieldset>
-                </form>
-                {/* <a href="" type="submit" className="tf-btn">
-                  Update Social <i className="icon-arrow-top-right" />
-                </a> */}
-              </div>
+
             </div>
           </div>
         </div>

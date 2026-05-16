@@ -1,23 +1,49 @@
+// langaugewala/src/components/blogs/Blogs1.jsx
+
 import React, { useEffect, useState } from "react";
 import Pagination from "../common/Pagination";
 import { Link } from "react-router-dom";
 
-import { blogArticles4 } from "@/data/blogs";
-const items = ["Portuguese", "UK English", "Spanish"];
+// const items = ["Portuguese", "UK English", "Spanish"];
+
 export default function Blogs1() {
   const [currentCategory, setcurrentCategory] = useState("");
-  const [filtered, setFiltered] = useState(blogArticles4);
+  const [blogs, setBlogs] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 16; // 4x4 cards
+
   useEffect(() => {
-    if (currentCategory) {
-      setFiltered(
-        blogArticles4.filter((elm) =>
-          elm.filterCategories.includes(currentCategory)
-        )
-      );
+    fetch("https://languagewala.in/admin/backend-php/get_blogs.php")
+      .then((res) => res.json())
+      .then((data) => {
+        setBlogs(data);
+        setFiltered(data);
+      });
+  }, []);
+
+  useEffect(() => {
+    let result = [];
+
+    if (currentCategory === "") {
+      result = blogs;
     } else {
-      setFiltered(blogArticles4);
+      result = blogs.filter(
+        (item) =>
+          item.category &&
+          item.category.toLowerCase() === currentCategory.toLowerCase()
+      );
     }
-  }, [currentCategory]);
+
+    setFiltered(result);
+    setCurrentPage(1); // reset page when filter changes
+  }, [currentCategory, blogs]);
+
+  // Pagination Logic
+  const indexOfLast = currentPage * itemsPerPage;
+  const indexOfFirst = indexOfLast - itemsPerPage;
+  const currentBlogs = filtered.slice(indexOfFirst, indexOfLast);
 
   return (
     <section className="tf-spacing tf-spacing-1 page-blog-grid">
@@ -27,69 +53,68 @@ export default function Blogs1() {
             <div className="tabs-with-filter style-row">
               <ul className="widget-menu-tab mb-40 overflow-x-auto">
                 <li
-                  className={`item-title h4 fw-5 wow fadeInUp  ${
-                    currentCategory == "" ? "active" : ""
+                  className={`item-title h4 fw-5 ${
+                    currentCategory === "" ? "active" : ""
                   }`}
                   onClick={() => setcurrentCategory("")}
                 >
                   All
                 </li>
-                {items.map((item, index) => (
+
+                {/* {items.map((item, index) => (
                   <li
                     key={index}
-                    onClick={() => setcurrentCategory(item)}
-                    className={`item-title h4 fw-5 wow fadeInUp ${
-                      currentCategory == item ? "active" : ""
+                    className={`item-title h4 fw-5 ${
+                      currentCategory === item ? "active" : ""
                     }`}
-                    data-wow-delay={`${0.1 * (index + 1)}s`}
+                    onClick={() => setcurrentCategory(item)}
                   >
                     {item}
                   </li>
-                ))}
+                ))} */}
               </ul>
+
               <div className="widget-content-tab">
                 <div className="widget-content-inner active">
                   <div className="grid-layout-4">
-                    {filtered.map((article, index) => (
-                      <div
-                        className={`blog-article-item hover-img wow fadeInUp`}
-                        data-wow-delay={article.wowDelay}
-                        key={index}
-                      >
+                    {currentBlogs.map((blog, index) => (
+                      <div className="blog-article-item hover-img" key={index}>
                         <div className="article-thumb image-wrap">
                           <img
-                            className="lazyload"
-                            data-src={article.imgSrc}
-                            alt={article.imgAlt}
-                            src={article.imgSrc}
-                            width={article.imgWidth}
-                            height={article.imgHeight}
+                            src={`https://languagewala.in/admin/admin-panel/assets/blog_images/${blog.featured_image}`}
+                            alt={blog.title}
+                            className="w-100"
                           />
                         </div>
+
                         <div className="article-content">
                           <div className="article-label">
-                            <Link to={`/blog-single/${article.id}`}>
-                              {article.label}
+                            <Link to={`/blog/${blog.slug}`}>
+                              {blog.category || ""}
                             </Link>
                           </div>
+
                           <h5 className="fw-5">
-                            <Link to={`/blog-single/${article.id}`}>
-                              {article.title}
+                            <Link to={`/blog/${blog.slug}`}>
+                              {blog.title}
                             </Link>
                           </h5>
+
                           <div className="meta">
                             <div className="meta-item">
                               <i className="flaticon-calendar" />
-                              <p>{article.date}</p>
+                              <p>{blog.created_at}</p>
                             </div>
-                            <div className="meta-item">
+
+                            {/* <div className="meta-item">
                               <i className="flaticon-message" />
-                              <p>{article.comments}</p>
-                            </div>
-                            <a href="#" className="meta-item">
+                              <p>0</p>
+                            </div> */}
+
+                            <div className="meta-item">
                               <i className="flaticon-user-1" />
-                              <p>{article.author}</p>
-                            </a>
+                              <p>Admin</p>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -98,8 +123,13 @@ export default function Blogs1() {
                 </div>
               </div>
             </div>
-            <ul className="wg-pagination justify-center wow fadeInUp">
-              <Pagination />
+
+            <ul className="wg-pagination justify-center">
+              <Pagination
+                itemLength={filtered.length}
+                itemPerPage={itemsPerPage}
+                setPage={setCurrentPage}
+              />
             </ul>
           </div>
         </div>

@@ -56,10 +56,10 @@ export default function Testimonials({
                 className={`fw-7 ${titleFont} wow fadeInUp`}
                 data-wow-delay="0s"
               >
-                What Clients Are Saying
+                What Learners Say
               </h2>
               <div className="sub fs-15 wow fadeInUp" data-wow-delay="0.2s">
-                Real stories from our successful language learners.
+                Learners like how easy it is to compare courses and choose what works best for them.
               </div>
             </div>
             <div className="gallery">

@@ -123,6 +123,8 @@ export default function Register() {
         localStorage.setItem("instructor_email", form.email);
         localStorage.setItem("isApproved", "false");
 
+        localStorage.setItem("username", form.username);
+
         await emailjs.send(
           "service_qxw05ve",
           "template_ntjvlw8",
@@ -240,6 +242,41 @@ export default function Register() {
                     <button className="tf-btn w-100" type="submit">
                       {sendingOtp ? "Sending..." : "Send OTP"}
                     </button>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        textAlign: "center",
+                        margin: "20px 0",
+                      }}
+                    >
+                      <div
+                        style={{
+                          flex: 1,
+                          borderBottom: "1px solid #ddd",
+                        }}
+                      ></div>
+
+                      <span
+                        style={{
+                          padding: "0 10px",
+                          color: "#888",
+                          fontSize: "14px",
+                          fontWeight: "500",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        Already have an account?
+                      </span>
+
+                      <div
+                        style={{
+                          flex: 1,
+                          borderBottom: "1px solid #ddd",
+                        }}
+                      ></div>
+                    </div>
 
                     <button
                       type="button"

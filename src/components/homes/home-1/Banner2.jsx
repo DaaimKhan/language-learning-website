@@ -9,15 +9,15 @@ export default function Banner2() {
             <div className="main-section">
               <div className="heading-section style-white mb-0">
                 <h2 className="font-cardo wow fadeInUp" data-wow-delay="0.1s">
-                  All In One Place, Quality <br /> Learning Options
+                  Everything You Need in One Place
                 </h2>
                 <p className="sub wow fadeInUp" data-wow-delay="0.2s">
                   {" "}
-                  Find better institutes and tutors that offer:
+                  No need to search multiple websites.
                   <ul>
-                    <li>•	 High quality video-based courses</li>
-                    <li>•	 Structured and well-defined learning modules</li>
-                    <li>•	 Mind maps for tracking progress</li>
+                    <li>●	Compare institutes</li>
+                    <li>●	Check course details</li>
+                    <li>●	Choose with confidence</li>
                   </ul>
                 </p>
                 

@@ -20,7 +20,7 @@ export default function Courses({ titleFont = "font-cardo" }) {
 
 
 useEffect(() => {
-  fetch("https://admin.languagewala.in/backend-php/get_courses.php", {
+  fetch("https://admin.languagewala.in/backend-php/get_courses.php?public=1&t=${Date.now()}", {
     credentials: "include",   // 👈 YE ADD KARNA HAI
   })
     .then((res) => res.json())
@@ -42,12 +42,13 @@ useEffect(() => {
             {/* 🔹 Heading */}
             <div className="heading-section">
               <h2 className={`fw-7 ${titleFont} wow fadeInUp`}>
-                Explore Language Courses Programs
+                {/* Explore Language Courses Programs */}
+                Explore Courses
               </h2>
 
               <div className="flex items-center justify-between flex-wrap gap-10">
                 <div className="sub fs-15 wow fadeInUp">
-                  Top-rated programs designed to build skills and confidence.
+                  Browse courses from different institutes and pick the right one for you.
                 </div>
 
                 <Link

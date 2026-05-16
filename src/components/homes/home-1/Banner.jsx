@@ -10,18 +10,18 @@ export default function Banner() {
               {/* LEFT CONTENT */}
               <div className="wrap-content">
                 <h2 className="font-cardo fw-7 wow fadeInUp" data-wow-delay="0s">
-                  Build Real Confidence In a New Language
-                  
+                  Build Confidence in a New Language
                 </h2>
 
                 <p className="fs-15 wow fadeInUp" data-wow-delay="0.1s">
-                  With right guidance, language learning can become smoother and more easy to understand complex language concepts. By Chocsing right language course you can.
+                  Choose the right course and start learning step by step.
 
                   
                   <ul className="fs-15 wow fadeInUp" data-wow-delay="0.1s">
-                    <li>•	 Improve reading and writing fluency</li>
-                    <li>•	 Gain confidence in real time conversation</li>
-                    <li>•	 Overcome hesitation and fear of mistakes</li>
+                    <li>●	Live classes and recorded options</li>
+                    <li>●	Real conversation practice</li>
+                    <li>●	Courses for all levels</li>
+                    <li>●	Track your progress</li>
                   </ul>
                   
                 </p>
@@ -54,6 +54,20 @@ export default function Banner() {
                     <li className="tag-list-item wow fadeInUp" data-wow-delay="0.5s">
                       <a className="font-outfit" href="#">
                         Lifetime Access
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div className="tags-list style2 mt-20">
+                  <ul className="tag-list">
+                    <li className="tag-list-item wow fadeInUp" data-wow-delay="0.3s">
+                      <a className="font-outfit" href="/courses">
+                        View All Courses <i className="icon-arrow-top-right" />
+                      </a>
+                    </li>
+                    <li className="tag-list-item wow fadeInUp" data-wow-delay="0.3s">
+                      <a className="font-outfit" href="/institute-list">
+                        Learn More <i className="icon-arrow-top-right" />
                       </a>
                     </li>
                   </ul>

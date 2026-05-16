@@ -1,93 +1,88 @@
-import React, { useState } from "react";
+// src/components/common/Pagination.jsx
+
+import React, { useState, useEffect } from "react";
 
 export default function Pagination({
-  itemLength = 200,
-  itemPerPage = 10,
-  setPage = (num) => {},
+  itemLength,
+  itemPerPage,
+  setPage,
 }) {
   const [activePage, setActivePage] = useState(1);
-  const totalPages = Math.ceil(itemLength / itemPerPage); // Adjust as needed
+
+  const totalPages = Math.ceil(itemLength / itemPerPage);
+
+  useEffect(() => {
+    setActivePage(1);
+  }, [itemLength]);
 
   const handlePageClick = (page) => {
-    if (page != 0 && page <= totalPages) {
-      setActivePage(page);
-      setPage(page);
-    }
-    // Add navigation logic here, e.g., using a router or window.location
+    if (page < 1 || page > totalPages) return;
+
+    setActivePage(page);
+    setPage(page);
   };
+
+  const renderPages = () => {
+    let pages = [];
+
+    // First 5 pages
+    for (let i = 1; i <= Math.min(5, totalPages); i++) {
+      pages.push(
+        <li
+          key={i}
+          className={activePage === i ? "active" : ""}
+        >
+          <a onClick={() => handlePageClick(i)}>{i}</a>
+        </li>
+      );
+    }
+
+    // dots
+    if (totalPages > 6) {
+      pages.push(
+        <li key="dots">
+          <a>...</a>
+        </li>
+      );
+    }
+
+    // last page
+    if (totalPages > 5) {
+      pages.push(
+        <li
+          key={totalPages}
+          className={activePage === totalPages ? "active" : ""}
+        >
+          <a onClick={() => handlePageClick(totalPages)}>
+            {totalPages}
+          </a>
+        </li>
+      );
+    }
+
+    return pages;
+  };
+
+  if (totalPages <= 1) return null;
 
   return (
     <>
-      {totalPages > 1 ? (
-        <React.Fragment>
-          {" "}
-          <li onClick={() => handlePageClick(activePage - 1)}>
-            <a>
-              <i className="icon-arrow-left" />
-            </a>
-          </li>
-          {[...Array(totalPages)].slice(0, 5).map((_, index) => {
-            const page = index + 1;
-            return (
-              <li
-                className={` ${activePage === page ? "active" : ""}`}
-                key={page}
-              >
-                <a className="" onClick={() => handlePageClick(page)}>
-                  {page}
-                </a>
-              </li>
-            );
-          })}
-          {activePage == 6 && (
-            <li className={` ${activePage === 6 ? "active" : ""}`}>
-              <a className="" onClick={() => handlePageClick(6)}>
-                {6}
-              </a>
-            </li>
-          )}
-          {activePage >= 7 && activePage <= 18 && (
-            <li className="">
-              <a className="">...</a>
-            </li>
-          )}
-          {activePage >= 7 && activePage <= 18 && (
-            <li className={` active`}>
-              <a className="">{activePage}</a>
-            </li>
-          )}
-          {totalPages > 8 ? (
-            <li className="">
-              <a className="">...</a>
-            </li>
-          ) : (
-            ""
-          )}
-          {activePage == 19 && (
-            <li className={` ${activePage === 19 ? "active" : ""}`}>
-              <a className="" onClick={() => handlePageClick(19)}>
-                {19}
-              </a>
-            </li>
-          )}
-          {totalPages > 8 ? (
-            <li className={` ${activePage === totalPages ? "active" : ""}`}>
-              <a className="" onClick={() => handlePageClick(totalPages)}>
-                {totalPages}
-              </a>
-            </li>
-          ) : (
-            ""
-          )}
-          <li onClick={() => handlePageClick(activePage + 1)}>
-            <a>
-              <i className="icon-arrow-right" />
-            </a>
-          </li>{" "}
-        </React.Fragment>
-      ) : (
-        ""
-      )}
+      {/* Prev */}
+      <li onClick={() => handlePageClick(activePage - 1)}>
+        <a>
+          <i className="icon-arrow-left" />
+        </a>
+      </li>
+
+      {/* Numbers */}
+      {renderPages()}
+
+      {/* Next */}
+      <li onClick={() => handlePageClick(activePage + 1)}>
+        <a>
+          <i className="icon-arrow-right" />
+        </a>
+      </li>
     </>
   );
 }

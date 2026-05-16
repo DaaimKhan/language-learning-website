@@ -11,22 +11,38 @@ export default function Dashboard() {
 
   useEffect(() => {
 
-    const institute = localStorage.getItem("instructor_name");
+  const user_id = localStorage.getItem("user_id");
 
-    if (!institute) return;
+  if (!user_id) return;
 
-    fetch(
-      `https://admin.languagewala.in/backend-php/get_instructor_dashboard.php?institute=${institute}`
-    )
-      .then(res => res.json())
-      .then(data => {
-        if (!data.error) {
-          setStats(data);
-        }
-      })
-      .catch(err => console.error(err));
+  fetch(
+    `https://admin.languagewala.in/backend-php/get_instructor_courses.php?user_id=${user_id}&page=1`
+  )
+    .then(res => res.json())
+    .then(data => {
 
-  }, []);
+      if (!data.error) {
+
+        // ✅ total courses
+        const totalCourses = data.total;
+
+        // ✅ total students (sum of all courses)
+        const totalStudents = data.courses.reduce(
+          (sum, course) => sum + Number(course.total_students || 0),
+          0
+        );
+
+        setStats({
+          students: totalStudents,
+          total_courses: totalCourses,
+        });
+
+      }
+
+    })
+    .catch(err => console.log("API Error:", err));
+
+}, []);
 
 
   return (
@@ -57,7 +73,7 @@ export default function Dashboard() {
                 <div className="content">
                   <h6>Published Course</h6>
                   <span className="num-count fs-26 fw-5">
-                    {stats.published}
+                    {stats.total_courses}
                   </span>
                 </div>
               </div>

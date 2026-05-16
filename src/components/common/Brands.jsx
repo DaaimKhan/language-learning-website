@@ -3,7 +3,7 @@ import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function Brands({
-  title = "Learn From The World's Leading Experts",
+  title = "Trusted by Leading Organizations",
   spacing = "tf-spacing-1",
 }) {
   const options = {
@@ -46,10 +46,10 @@ export default function Brands({
       <div className="tf-container">
         <div className="row">
           <div
-            className="col-12 text-center wow fadeInUp"
+            className="col-12 text-center mt-5 wow fadeInUp"
             data-wow-delay="0.1s"
           >
-            <h6>{title}</h6>
+            <h6 class="font-cardo">{title}</h6>
           </div>
         </div>
         <div className="row">
@@ -74,6 +74,16 @@ export default function Brands({
                   </SwiperSlide>
                 ))}
               </Swiper>
+            </div>
+            <div
+              className="text-center mt-5 wow fadeInUp"
+              data-wow-delay="0.2s"
+            >
+              <h3 class="font-cardo">Our Mission</h3>
+              <p>
+                Make it simple for anyone to find and choose the right language
+                course.
+              </p>
             </div>
           </div>
         </div>

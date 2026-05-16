@@ -16,7 +16,6 @@ const metadata = {
 export default function InstractorSinglePage() {
 
   const { id } = useParams(); // institute name
-  const instituteName = decodeURIComponent(id);
 
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -25,16 +24,17 @@ export default function InstractorSinglePage() {
   useEffect(() => {
 
     fetch(
-      `https://admin.languagewala.in/backend-php/get_institute_profile.php?name=${instituteName}`
+      `https://admin.languagewala.in/backend-php/get_institute_profile.php?id=${id}`
     )
       .then(res => res.json())
       .then(data => {
+        console.log("API RESPONSE:", data);
         setProfile(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));
 
-  }, [instituteName]);
+  }, [id]);
 
   if (loading) return <p style={{textAlign:"center"}}>Loading...</p>;
 
@@ -45,7 +45,7 @@ export default function InstractorSinglePage() {
       <MetaComponent meta={metadata} />
       <div id="wrapper">
         <div className="tf-top-bar flex items-center justify-center">
-          <p>Intro price. Get UpSkill for Big Sale -95% off.</p>
+          <p>Find the Right Course at the Right Price</p>
         </div>
 
         <Header1 />
@@ -69,7 +69,7 @@ export default function InstractorSinglePage() {
                     </li>
                   </ul>
                   <h2 className="font-cardo fw-7">
-                    {profile.institute}
+                    {profile.courses?.[0]?.institute_name || "Institute"}
                   </h2>
                   <p className="except">Professional Training Institute</p>
                   <ul className="entry-meta mb-30">

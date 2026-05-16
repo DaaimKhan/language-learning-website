@@ -9,7 +9,6 @@ export default function InstructorLeads() {
 
     const user_id = localStorage.getItem("user_id");
 
-    console.log("USER ID:", user_id); // 👈 DEBUG
 
     if (!user_id) {
       setLoading(false);
@@ -19,8 +18,6 @@ export default function InstructorLeads() {
     fetch(`https://languagewala.in/get-my-leads.php?user_id=${user_id}`)
       .then(res => res.json())
       .then(data => {
-
-        console.log("API DATA:", data); // 👈 DEBUG
 
         if (data.status === true) {
           setLeads(data.leads);
@@ -52,39 +49,54 @@ export default function InstructorLeads() {
             {leads.length > 0 && (
 
               <table
-                width="100%"
-                border="1"
-                cellPadding="5"
-                style={{ borderCollapse: "collapse" }}
-              >
+              width="100%"
+              border="1"
+              cellPadding="5"
+              style={{
+                borderCollapse: "collapse",
+                tableLayout: "fixed", // 👈 MAIN FIX
+                width: "100%"
+              }}
+            >
+              <thead style={{ background: "#eee" }}>
+                <tr>
+                  <th style={{ width: "15%" }}>Name</th>
+                  <th style={{ width: "20%" }}>Email</th>
+                  <th style={{ width: "15%" }}>Phone</th>
+                  <th style={{ width: "20%" }}>Course</th>
+                  <th style={{ width: "15%" }}>Source</th>
+                  <th style={{ width: "15%" }}>Date</th>
+                </tr>
+              </thead>
 
-                <thead style={{ background: "#eee" }}>
-                  <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Course</th>
-                    <th>Source</th>
-                    <th>Date</th>
+              <tbody>
+                {leads.map((lead) => (
+                  <tr key={lead.id}>
+                    <td style={{ wordBreak: "break-word" }}>{lead.name}</td>
+
+                    <td style={{ wordBreak: "break-word" }}>
+                      {lead.email}
+                    </td>
+
+                    <td style={{ wordBreak: "break-word" }}>
+                      {lead.phone}
+                    </td>
+
+                    <td style={{ wordBreak: "break-word" }}>
+                      {lead.course}
+                    </td>
+
+                    <td style={{ wordBreak: "break-word" }}>
+                      {lead.source}
+                    </td>
+
+                    <td style={{ wordBreak: "break-word" }}>
+                      {new Date(lead.created_at).toLocaleString()}
+                    </td>
                   </tr>
-                </thead>
-
-                <tbody>
-                  {leads.map((lead) => (
-                    <tr key={lead.id}>
-
-                      <td>{lead.name}</td>
-                      <td>{lead.email}</td>
-                      <td>{lead.phone}</td>
-                      <td>{lead.course}</td>
-                      <td>{lead.source}</td>
-                      <td>{lead.created_at}</td>
-
-                    </tr>
-                  ))}
-                </tbody>
-
-              </table>
+                ))}
+              </tbody>
+            </table>
             )}
 
           </div>

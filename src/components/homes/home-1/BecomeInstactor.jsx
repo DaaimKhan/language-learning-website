@@ -11,24 +11,22 @@ export default function BecomeInstactor() {
           <div className="col-lg-12">
             <div className="main-section">
               <div className="content-inner">
-                <h2 className="font-cardo fw-7">Become An Instructor</h2>
+                <h2 className="font-cardo fw-7">Become an Instructor or Institute Partner</h2>
                 <p className="fs-15">
-                  Top instructors from around the world teach millions of
-                  students on UpSkill. We provide the tools and skills to teach
-                  what you love
+                  List your courses and reach more students.
                 </p>
                 <ul className="wrap-list-text-check1">
                   <li>
                     <i className="icon-check" />
-                    Earn money
+                    Get more visibility
                   </li>
                   <li>
                     <i className="icon-check" />
-                    Inspire students
+                    Manage your courses easily
                   </li>
                   <li>
                     <i className="icon-check" />
-                    Join our community
+                    Grow your income
                   </li>
                 </ul>
               </div>
